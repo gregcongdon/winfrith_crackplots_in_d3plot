@@ -1,0 +1,616 @@
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<title>Intersections of Lines, Segments and Planes (2D & 3D)</title>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<meta http-equiv="Expires" content="No">
+<meta name="Generator" content="NetObjects Fusion 11 for Windows">
+<meta name="Keywords" content="2d triangle,
+3d area,
+3d polygon,
+3d triangle,
+line intersecting plane,
+area of 3d triangle,
+area of triangle in 3d,
+c++ point,
+closest point of approach,
+computer graphics books,
+convex hull,
+convex hull algorithm,
+distance between lines,
+distance from origin to plane,
+distance from plane,
+distance from plane to point,
+distance from point,
+distance from point to line,
+distance from point to line 3d,
+distance from point to plane,
+distance of point from line,
+distance to line,
+distance to plane,
+geometric algorithms,
+geometry algorithms,
+intersecting planes,
+intersecting triangles,
+intersection between line and plane,
+intersection lines,
+intersection of 2 planes,
+intersection of 3 planes,
+intersection of line and plane,
+intersection of lines,
+intersection of plane and line,
+intersection of planes,
+line intersecting plane,
+line plane intersection,
+line triangle intersection,
+linear algebra summary,
+lines and planes,
+moller trumbore,
+plane distance,
+plane intersection,
+plane line intersection,
+plane plane intersection,
+point c++,
+point in polygon,
+point in polygon algorithm,
+point inside polygon,
+point inside polyhedron,
+point plane distance,
+ray intersection,
+ray plane intersection,
+ray plane intersection c++,
+ray tracing triangle intersection,
+ray triangle intersection,
+triangle 3d,
+triangle intersection,
+triangle plane,
+triangle ray intersection,
+triangle triangle intersection,
+two planes intersect,
+winding number,
+winding number algorithm,
+2D,
+3D,
+algorithm,
+algorithmic,
+area,
+area of polygon,
+area of quadrilateral,
+area of triangle,
+bounding ball,
+bounding box,
+bounding container,
+bounding cuboid,
+bounding ellipse,
+bounding rectangle,
+C++ code,
+clockwise,
+combinatorial,
+computation,
+computational,
+computational geometry,
+computer aided design,
+computer games,
+computer graphics,
+computer science,
+convex hull,
+counterclockwise,
+cross product,
+crossing number,
+cuboid,
+distance,
+dot product,
+exterior product,
+geometric,
+geometric model,
+geometry,
+geometry software,
+graphics software,
+inner product,
+intersection,
+line,
+linear algebra,
+math,
+mathematical,
+mathematics,
+minimal cuboid,
+minimal ellipse,
+minimal rectangle,
+orientation,
+outer product,
+perp operator,
+perp product,
+perpendicular,
+plane,
+point,
+point in polygon,
+point inclusion,
+polygon,
+polyhedron,
+polyline,
+polytope,
+ray,
+rectangle,
+segment,
+software,
+tangent,
+tetrahedron,
+textbook,
+triangle,
+vector,
+vector geometry,
+vector product,
+volume,
+volume of tetrahedron">
+<meta name="Language" content="English">
+<meta name="Rating" content="SAFE FOR KIDS">
+<meta name="Public" content="All">
+<meta name="Robots" content="ALL">
+<meta name="Author" content="Dan Sunday">
+<meta name="contact_addr" content="Maryland, USA">
+<meta name="Date" content="2012">
+<meta name="Copyright" content="2001 softSurfer, 2012 Dan Sunday">
+<meta name="Distribution" content="GLOBAL">
+<meta name="Description" content="Computational geometry algorithms for software programming including C++ code, basic lmath, a book store, and related web site links.">
+<script type="text/javascript">
+<!--
+function F_loadRollover(){} function F_roll(){}
+//-->
+</script>
+<script type="text/javascript" src="./rollover.js">
+</script>
+<script type="text/javascript" src="./jquery.js">
+</script>
+<link rel="stylesheet" type="text/css" href="./fusion.css">
+<link rel="stylesheet" type="text/css" href="./style.css">
+<link rel="stylesheet" type="text/css" href="./site.css">
+<style type="text/css" title="NOF_STYLE_SHEET">
+<!--
+
+div#NavigationBar1_1LYR { 
+position:absolute; visibility:hidden; top:0; left:0; z-index:1001;
+}
+div#NavigationBar1_2LYR { 
+position:absolute; visibility:hidden; top:0; left:0; z-index:1002;
+}
+div#NavigationBar1_3LYR { 
+position:absolute; visibility:hidden; top:0; left:0; z-index:1003;
+}
+div#NavigationBar1_4LYR { 
+position:absolute; visibility:hidden; top:0; left:0; z-index:1004;
+}
+div#NavigationBar1_5LYR { 
+position:absolute; visibility:hidden; top:0; left:0; z-index:1005;
+}
+div#NavigationBar1_6LYR { 
+position:absolute; visibility:hidden; top:0; left:0; z-index:1006;
+}
+-->
+</style>
+
+<script type="text/javascript" src="./a05-_intersect-1_nof.js">
+</script>
+</head>
+<body style="font-family: 'Times New Roman', Times, Serif; font-size: 14px; color: rgb(0,0,0); margin: 0px;">
+  <table cellpadding="0" cellspacing="0" border="0" width="1236">
+    <tr valign="top" align="left">
+      <td>
+        <table border="0" cellspacing="0" cellpadding="0" width="298">
+          <tr valign="top" align="left">
+            <td height="220" width="297" id="Text1905" class="TextObject" style="background-color: transparent;">
+              <p style="margin-bottom: 0px;">&nbsp;</p>
+              <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<ins class="adsbygoogle"
+     style="display:inline-block;width:300px;height:250px"
+     data-ad-client="ca-pub-1703170776573172"
+     data-ad-slot="1357337117"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></td>
+            <td width="1"><img src="./clearpixel.gif" width="1" height="1" border="0" alt=""></td>
+          </tr>
+          <tr valign="top" align="left">
+            <td colspan="2" height="6"></td>
+          </tr>
+          <tr valign="top" align="left">
+            <td height="573" colspan="2" width="298" id="Text1906" class="TextObject" style="background-color: transparent;">
+              <p style="margin-bottom: 0px;">&nbsp;</p>
+              <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<ins class="adsbygoogle"
+     style="display:inline-block;width:300px;height:600px"
+     data-ad-client="ca-pub-1703170776573172"
+     data-ad-slot="5927137515"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></td>
+          </tr>
+        </table>
+      </td>
+      <td>
+        <table cellpadding="0" cellspacing="0" border="0" width="938">
+          <tr valign="top" align="left">
+            <td>
+              <table border="0" cellspacing="0" cellpadding="0" width="806">
+                <tr valign="top" align="left">
+                  <td colspan="3" height="45"></td>
+                  <td colspan="3" width="560"><img id="Banner2" height="45" width="560" src="./Intersections-of-Lines-and-PlaNnBanner.gif" border="0" alt="Intersections of Lines and Planes" title="Intersections of Lines and Planes"></td>
+                  <td colspan="2"></td>
+                </tr>
+                <tr valign="top" align="left">
+                  <td width="19" height="5"><img src="./clearpixel.gif" width="19" height="1" border="0" alt=""></td>
+                  <td width="22"><img src="./clearpixel.gif" width="22" height="1" border="0" alt=""></td>
+                  <td width="90"><img src="./clearpixel.gif" width="90" height="1" border="0" alt=""></td>
+                  <td width="181"><img src="./clearpixel.gif" width="181" height="1" border="0" alt=""></td>
+                  <td width="198"><img src="./clearpixel.gif" width="198" height="1" border="0" alt=""></td>
+                  <td width="181"><img src="./clearpixel.gif" width="181" height="1" border="0" alt=""></td>
+                  <td width="105"><img src="./clearpixel.gif" width="105" height="1" border="0" alt=""></td>
+                  <td width="10"><img src="./clearpixel.gif" width="10" height="1" border="0" alt=""></td>
+                </tr>
+                <tr valign="top" align="left">
+                  <td colspan="4"></td>
+                  <td width="198" id="Text1885" class="TextObject" style="text-align: center;">
+                    <p style="margin-bottom: 0px;">by Dan Sunday</p>
+                  </td>
+                  <td colspan="3"></td>
+                </tr>
+                <tr valign="top" align="left">
+                  <td colspan="8" height="3"></td>
+                </tr>
+                <tr valign="top" align="left">
+                  <td height="26"></td>
+                  <td colspan="7" width="787">
+                    <table id="NavigationBar1" border="0" cellspacing="1" cellpadding="0" width="787" style="font-size: 72px; text-align: center;">
+                      <tr valign="top" align="left">
+                        <td width="130"><a href="./index.html" class="nof-navButtonAnchor" onmouseover="F_loadRollover('NavigationButton1','',0);F_roll('NavigationButton1',1)" onmouseout="F_roll('NavigationButton1',0)"><img id="NavigationButton1" name="NavigationButton1" height="24" width="130" src="./Home_Np1.gif" onmouseover="F_loadRollover(this,'Home_NRp2.gif',0)" border="0" alt="Home" title="Home"></a></td>
+                        <td width="130"><a href="./faq.html" class="nof-navButtonAnchor" onmouseover="F_loadRollover('NavigationButton2','',0);F_roll('NavigationButton2',1)" onmouseout="F_roll('NavigationButton2',0)"><img id="NavigationButton2" name="NavigationButton2" height="24" width="130" src="./FAQ_Np1.gif" onmouseover="F_loadRollover(this,'FAQ_NRp2.gif',new Array('NavigationBar1_1', 'vertical', 'slideBottom', 0, 24))" border="0" alt="FAQ" title="FAQ"></a></td>
+                        <td width="130"><a href="./math.html" class="nof-navButtonAnchor" onmouseover="F_loadRollover('NavigationButton3','',0);F_roll('NavigationButton3',1)" onmouseout="F_roll('NavigationButton3',0)"><img id="NavigationButton3" name="NavigationButton3" height="24" width="130" src="./Math_Np1.gif" onmouseover="F_loadRollover(this,'Math_NRp2.gif',new Array('NavigationBar1_2', 'vertical', 'slideBottom', 0, 24))" border="0" alt="Math" title="Math"></a></td>
+                        <td width="130"><a href="./algorithms.html" class="nof-navButtonAnchor" onmouseover="F_loadRollover('NavigationButton4','',0);F_roll('NavigationButton4',1)" onmouseout="F_roll('NavigationButton4',0)"><img id="NavigationButton4" name="NavigationButton4" height="24" width="130" src="./Algorithms_Hp3.gif" onmouseover="F_loadRollover(this,'Algorithms_HRp4.gif',new Array('NavigationBar1_3', 'vertical', 'slideBottom', 0, 24))" border="0" alt="Algorithms" title="Algorithms"></a></td>
+                        <td width="130"><a href="./code.html" class="nof-navButtonAnchor" onmouseover="F_loadRollover('NavigationButton5','',0);F_roll('NavigationButton5',1)" onmouseout="F_roll('NavigationButton5',0)"><img id="NavigationButton5" name="NavigationButton5" height="24" width="130" src="./Code_Np1.gif" onmouseover="F_loadRollover(this,'Code_NRp2.gif',new Array('NavigationBar1_4', 'vertical', 'slideBottom', 0, 24))" border="0" alt="Code" title="Code"></a></td>
+                        <td width="130" height="24"><a href="./websites.html" class="nof-navButtonAnchor" onmouseover="F_loadRollover('NavigationButton6','',0);F_roll('NavigationButton6',1)" onmouseout="F_roll('NavigationButton6',0)"><img id="NavigationButton6" name="NavigationButton6" height="24" width="130" src="./WebSites_Np1.gif" onmouseover="F_loadRollover(this,'WebSites_NRp2.gif',new Array('NavigationBar1_5', 'vertical', 'slideBottom', 0, 24))" border="0" alt="WebSites" title="WebSites"></a></td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                <tr valign="top" align="left">
+                  <td colspan="8" height="12"></td>
+                </tr>
+                <tr valign="top" align="left">
+                  <td colspan="2" height="134"></td>
+                  <td colspan="5" width="755" id="Text1904" class="TextObject" style="background-color: transparent;">
+                    <p style="margin-bottom: 0px;">&nbsp;</p>
+                    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<ins class="adsbygoogle"
+     style="display:inline-block;width:728px;height:90px"
+     data-ad-client="ca-pub-1703170776573172"
+     data-ad-slot="2033933112"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></td>
+                  <td></td>
+                </tr>
+              </table>
+            </td>
+            <td>
+              <table border="0" cellspacing="0" cellpadding="0" width="132">
+                <tr valign="top" align="left">
+                  <td width="132" height="6"><img src="./clearpixel.gif" width="132" height="1" border="0" alt=""></td>
+                </tr>
+                <tr valign="top" align="left">
+                  <td height="201" width="132" id="Text1908" class="TextObject" style="background-color: transparent;">
+                    <p style="margin-bottom: 0px;">&nbsp;</p>
+                    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<ins class="adsbygoogle"
+     style="display:inline-block;width:120px;height:200px"
+     data-ad-client="ca-pub-1703170776573172"
+     data-ad-slot="1357337117"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+        <table border="0" cellspacing="0" cellpadding="0" width="840">
+          <tr valign="top" align="left">
+            <td width="17" height="25"><img src="./clearpixel.gif" width="17" height="1" border="0" alt=""></td>
+            <td width="823"><img src="./clearpixel.gif" width="823" height="1" border="0" alt=""></td>
+          </tr>
+          <tr valign="top" align="left">
+            <td></td>
+            <td width="823" id="Text53" class="TextObject">
+              <p>The intersection of geometric primitives is a fundamental construct in many computer graphics and modeling applications ([Foley et al, 1996], [O&#39;Rourke, 1998]). Here we look at the algorithms for the simplest 2D and 3D linear primitives: lines, segments and planes.</p>
+              <h2><span style="font-size: 14pt;"><a name="Line-Intersections"></a><br><span style="font-size: 20pt;">Line and Segment Intersections</span></span></h2>
+              <h3><span style="font-size: 14pt; font-weight: normal;">For computing intersections of lines and segments in 2D and 3D, it is best to use the parametric equation representation for lines. Other representations are discussed in Algorithm 2 about the <a href="./a02-_lines.html">Distance of a Point to a Line</a>. It is shown there how to convert from other representations to the parametric one. </span></h3>
+              <p style="text-align: left;">In any dimension, the parametric equation of a line defined by two points <i><span style="font-size: 16pt;">P</span></i><sub><span style="font-size: 12pt;">0</span> </sub>and <i><span style="font-size: 16pt;">P</span></i><sub><span style="font-size: 12pt;">1</span></sub> can be represented as:</p>
+              <p style="text-align: center;"><img id="Picture1008" height="26" width="238" src="./P-s--P0-s-P1-P0--P0-su.gif" vspace="0" hspace="0" align="top" border="0" alt="Ps=P0+s_P1-P0=P0+su" title="Ps=P0+s_P1-P0=P0+su">,</p>
+              <p style="text-align: left;">where the parameter <i>s</i> is a real number and <img id="Picture1002" height="26" width="81" src="./u-P1-P0.gif" vspace="0" hspace="0" align="top" border="0" alt="u=P1-P0" title="u=P1-P0"> is a line direction vector. Using this representation <img id="Picture1045" height="26" width="74" src="./P-0--P0.gif" vspace="0" hspace="0" align="top" border="0" alt="P(0)=P0" title="P(0)=P0">, <img id="Picture1046" height="26" width="69" src="./P-1--P1.gif" vspace="0" hspace="0" align="top" border="0" alt="P(1)=P1" title="P(1)=P1">, and when <img id="Picture1005" height="21" width="64" src="./s.ge-0.le-1.gif" vspace="0" hspace="0" align="top" border="0" alt="s.ge-0.le-1" title="s.ge-0.le-1">, <i><span style="font-size: 16pt;">P</span></i>(<i>s</i>) is a point on the finite segment <i><span style="font-size: 16pt;">P</span></i><sub><span style="font-size: 12pt;">0</span></sub><i><span style="font-size: 16pt;">P</span></i><sub><span style="font-size: 12pt;">1</span></sub> where <i>s</i> is the fraction of <i><span style="font-size: 16pt;">P</span></i>(<i>s</i>)&#39;s distance along the segment. That is, <i>s</i> = d(<i><span style="font-size: 16pt;">P</span></i><sub><span style="font-size: 12pt;">0</span></sub>,<i><span style="font-size: 16pt;">P</span></i>(<i>s</i>)) / d(<i><span style="font-size: 16pt;">P</span></i><sub><span style="font-size: 12pt;">0</span></sub>,<i><span style="font-size: 16pt;">P</span></i><sub><span style="font-size: 12pt;">1</span></sub>). Further, if <i>s </i>&lt; 0 then <i><span style="font-size: 16pt;">P</span></i>(<i>s</i>) is outside the segment on the <i><span style="font-size: 16pt;">P</span></i><sub><span style="font-size: 12pt;">0</span></sub> side, and if&nbsp; <i>s </i>&gt; 1 then <i><span style="font-size: 16pt;">P</span></i>(<i>s</i>) is outside the segment on the <i><span style="font-size: 16pt;">P</span></i><sub><span style="font-size: 12pt;">1</span></sub> side.</p>
+              <p style="text-align: center;"><img id="Picture994" height="200" width="321" src="./Pic_parametric-s.gif" vspace="0" hspace="0" align="top" border="0" alt="Pic_parametric-s" title="Pic_parametric-s"></p>
+              <p style="text-align: left;">Let two lines be given by: <img id="Picture1009" height="26" width="238" src="./P-s--P0-s-P1-P0--P0-su.gif" vspace="0" hspace="0" align="top" border="0" alt="Ps=P0+s_P1-P0=P0+su" title="Ps=P0+s_P1-P0=P0+su"> and <img id="Picture1010" height="26" width="241" src="./Q-t--Q0-t-Q1-Q0--Q0-tv.gif" vspace="0" hspace="0" align="top" border="0" alt="Qt=Q0+t_Q1-Q0=Q0+tv" title="Qt=Q0+t_Q1-Q0=Q0+tv">, either or both of which could be infinite, a ray, or a finite segment. </p>
+              <h3 style="text-align: left;"><span style="font-size: 16pt;">Parallel Lines</span></h3>
+              <p style="text-align: left;">These lines are parallel when and only when their directions are collinear, namely when the two vectors <img id="Picture1011" height="26" width="81" src="./u-P1-P0.gif" vspace="0" hspace="0" align="top" border="0" alt="u=P1-P0" title="u=P1-P0"> and <img id="Picture1013" height="26" width="88" src="./v-Q1-Q0.gif" vspace="0" hspace="0" align="top" border="0" alt="v=Q1-Q0" title="v=Q1-Q0"> are linearly related as <b>u </b>= <i>a</i><b>v</b> for some real number <i>a</i>. For <img id="Picture1036" height="26" width="61" src="./u--ui-.gif" vspace="0" hspace="0" align="top" border="0" alt="u=(ui)" title="u=(ui)"> and <img id="Picture1035" height="26" width="60" src="./v--vi-.gif" vspace="0" hspace="0" align="top" border="0" alt="v=(vi)" title="v=(vi)">, this means that all ratios <img id="Picture1026" height="25" width="41" src="./ui_div_vi.gif" vspace="0" hspace="0" align="top" border="0" alt="ui_div_vi" title="ui_div_vi"> have the value <i>a</i>, or that <img id="Picture1027" height="25" width="97" src="./u1_div_v1-ui_div_vi.gif" vspace="0" hspace="0" align="top" border="0" alt="u1_div_v1=ui_div_vi" title="u1_div_v1=ui_div_vi"><i><sub> </sub></i>for all <i>i<sub></sub></i>. This is equivalent to the conditions that all <img id="Picture1017" height="26" width="102" src="./u1vi-uiv1-0.gif" vspace="0" hspace="0" align="top" border="0" alt="u1vi-uiv1=0" title="u1vi-uiv1=0">. In 2D, with <img id="Picture1025" height="26" width="86" src="./u--u1-u2-.gif" vspace="0" hspace="0" align="top" border="0" alt="u=(u1,u2)" title="u=(u1,u2)"> and <img id="Picture1024" height="26" width="85" src="./v--v1-v2-.gif" vspace="0" hspace="0" align="top" border="0" alt="v=(v1,v2)" title="v=(v1,v2)">, this is the <b><i>perp product</i></b> [Hill, 1994] condition that <img id="Picture1028" height="29" width="169" src="./perp-u_dot_v-u1v2-u2v1-0.gif" vspace="0" hspace="0" align="top" border="0" alt="perp-u_dot_v=u1v2-u2v1=0" title="perp-u_dot_v=u1v2-u2v1=0"> where <img id="Picture1021" height="29" width="112" src="./perp_u--u2-u1.gif" vspace="0" hspace="0" align="top" border="0" alt="perp_u=-u2,u1" title="perp_u=-u2,u1">, the <b><i>perp operator</i></b>, is perpendicular to <b>u</b>. This condition says that two vectors in the Euclidean plane are parallel when they are both perpendicular to the same direction vector <img id="Picture318" height="25" width="26" src="./perp_u.gif" vspace="0" hspace="0" align="top" border="0" alt="perp_u" title="perp_u">. When true, the two associated lines are either coincident or do not intersect at all.</p>
+              <p style="text-align: left;">Coincidence is easily checked by testing if a point on one line, say <i><span style="font-size: 16pt;">P</span></i><sub><span style="font-size: 12pt;">0</span></sub>, also lies on the other line <i><span style="font-size: 16pt;">Q</span></i>(<i>t</i>). That is, there exists a number <i>t</i><sub><span style="font-size: 12px;">0</span></sub> such that: <i><span style="font-size: 16pt;">P</span></i><sub><span style="font-size: 12pt;">0</span> </sub>= <i><span style="font-size: 16pt;">Q</span></i>(<i>t</i><sub><span style="font-size: 12px;">0</span></sub>) = <i><span style="font-size: 16pt;">Q</span></i><sub><span style="font-size: 12pt;">0</span> </sub>+ <i>t</i><sub><span style="font-size: 12pt;">0</span></sub><b>v</b>. If <b>w </b>= (<i>w<sub>i</sub></i>) = <i><span style="font-size: 16pt;">P</span></i><sub><span style="font-size: 12pt;">0</span></sub> &#8211; <i><span style="font-size: 16pt;">Q</span></i><sub><span style="font-size: 12pt;">0</span></sub>, then this is equivalent to the condition that <b>w </b>= <i>t</i><sub><span style="font-size: 12pt;">0</span></sub><b>v</b> for some <i>t</i><sub><span style="font-size: 12pt;">0</span></sub> which is the same as <img id="Picture1030" height="26" width="109" src="./w1vi-wiv1-0.gif" vspace="0" hspace="0" align="top" border="0" alt="w1vi-wiv1=0" title="w1vi-wiv1=0"> for all <i>i</i>. In 2D, this is another perp product condition: <img id="Picture1029" height="29" width="180" src="./perp-w_dot_v-w1v2-w2v1-0.gif" vspace="0" hspace="0" align="top" border="0" alt="perp-w_dot_v=w1v2-w2v1=0" title="perp-w_dot_v=w1v2-w2v1=0">. If this condition holds, one has <img id="Picture1034" height="26" width="77" src="./t0-w1_div_v1.gif" vspace="0" hspace="0" align="top" border="0" alt="t0=w1_div_v1" title="t0=w1_div_v1">, and the infinite lines are coincident. And if one line (but not the other) is a finite segment, then it is the coincident intersection. However, if both lines are finite segments, then they may (or may not) overlap. In this case, solve for <i>t</i><sub>0</sub> and <i>t</i><sub>1</sub> such that <i><span style="font-size: 16pt;">P</span></i><sub><span style="font-size: 12pt;">0</span> </sub>= <i><span style="font-size: 16pt;">Q</span></i>(<i>t</i><sub><span style="font-size: 12pt;">0</span></sub>) and <i><span style="font-size: 16pt;">P</span></i><sub><span style="font-size: 12pt;">1</span> </sub>= <i><span style="font-size: 16pt;">Q</span></i>(<i>t</i><sub><span style="font-size: 12pt;">1</span></sub>). If the segment intervals [<i>t</i><sub><span style="font-size: 12px;">0</span></sub>,<i>t</i><sub><span style="font-size: 12px;">1</span></sub>] and [0,1] are disjoint, there is no intersection. Otherwise, intersect the intervals (using max and min operations) to get <img id="Picture1032" height="28" width="158" src="./r0-r1-t0-t1_inter_0-1.gif" vspace="0" hspace="0" align="top" border="0" alt="r0,r1=t0,t1_inter_0,1" title="r0,r1=t0,t1_inter_0,1">. Then the intersection segment is <img id="Picture1037" height="28" width="192" src="./Qr0Qr1-P0P1_inter_Q0Q1.gif" vspace="0" hspace="0" align="top" border="0" alt="Qr0Qr1=P0P1_inter_Q0Q1" title="Qr0Qr1=P0P1_inter_Q0Q1">. This works in any dimension.</p>
+              <h3 style="text-align: left;"><span style="font-size: 16pt;">Non-Parallel Lines</span></h3>
+              <p style="text-align: left;">When the two lines or segments are not parallel, they might intersect in a unique point. In 2D Euclidean space, infinite lines always intersect. In higher dimensions they usually miss each other and do not intersect. But if they intersect, then their linear projections onto a 2D plane will also intersect. So, one can simply restrict to two coordinates, for which <b>u</b> and <b>v</b> are not parallel, compute the 2D intersection point <i><span style="font-size: 16pt;">I</span></i> at <i><span style="font-size: 16pt;">P</span></i>(<i>s</i><sub><span style="font-size: 10pt;">I</span></sub>) and <i><span style="font-size: 16pt;">Q</span></i>(<i>t</i><sub><span style="font-size: 10pt;">I</span></sub>) for those two coordinates, and then test if <i><span style="font-size: 16pt;">P</span></i>(<i>s</i><sub><span style="font-size: 10pt;">I</span></sub>) = <i><span style="font-size: 16pt;">Q</span></i>(<i>t</i><sub><span style="font-size: 10pt;">I</span></sub>) for all coordinates. To compute the 2D intersection point, consider the two lines and the associated vectors in the diagram:</p>
+              <p style="text-align: center;"><img id="Picture995" height="200" width="370" src="./Pic_line-line.gif" vspace="0" hspace="0" align="top" border="0" alt="Pic_line-line" title="Pic_line-line"></p>
+              <p style="text-align: left;">To determine <i>s</i><sub><span style="font-size: 10pt;">I</span></sub>, we have the vector equality <img id="Picture1041" height="26" width="148" src="./P-s--Q0-w-su.gif" vspace="0" hspace="0" align="top" border="0" alt="P(s)-Q0=w+su" title="P(s)-Q0=w+su"><sup> </sup>where <img id="Picture1040" height="26" width="90" src="./w-P0-Q0.gif" vspace="0" hspace="0" align="top" border="0" alt="w=P0-Q0" title="w=P0-Q0">. At the intersection, the vector <img id="Picture1042" height="26" width="80" src="./P-sI--Q0.gif" vspace="0" hspace="0" align="top" border="0" alt="P(sI)-Q0" title="P(sI)-Q0"> is perpendicular to <img id="Picture1038" height="25" width="28" src="./perp_v.gif" vspace="0" hspace="0" align="top" border="0" alt="perp_v" title="perp_v">, and this is equivalent to the perp product condition that <img id="Picture1039" height="29" width="132" src="./perp-v_dot_-w-su--0.gif" vspace="0" hspace="0" align="top" border="0" alt="perp-v_dot_(w+su)=0" title="perp-v_dot_(w+su)=0">. Solving this equation, we get:</p>
+              <p style="text-align: center;"><img id="Picture311" height="60" width="210" src="./Eqn_line-line1.gif" vspace="0" hspace="0" align="bottom" border="0"></p>
+              <p style="text-align: left;">Note that the denominator <img id="Picture1043" height="26" width="74" src="./perp-v_dot_u-0.gif" vspace="0" hspace="0" align="top" border="0" alt="perp-v_dot_u=0" title="perp-v_dot_u=0"> only when the lines are parallel as previously discussed. Similarly, solving for <i><span style="font-size: 16pt;">Q</span></i>(<i>t</i><sub><span style="font-size: 10pt;">I</span></sub>), we get:</p>
+              <p style="text-align: center;"><img id="Picture313" height="60" width="198" src="./Eqn_line-line2.gif" vspace="0" hspace="0" align="bottom" border="0"></p>
+              <p style="text-align: left;">The denominators are the same up to sign, since <img id="Picture1044" height="26" width="118" src="./perp-u_dot_v--perp-v_dot_u-0.gif" vspace="0" hspace="0" align="top" border="0" alt="perp-u_dot_v=-perp-v_dot_u=0" title="perp-u_dot_v=-perp-v_dot_u=0">, and should only be computed once if we want to know both <i>s</i><sub><span style="font-size: 10pt;">I</span></sub> and <i>t</i><sub><span style="font-size: 10pt;">I</span></sub>. However, knowing either is enough to get the intersection point <i><span style="font-size: 16pt;">I</span></i> = <i><span style="font-size: 16pt;">P</span></i>(<i>s</i><sub><span style="font-size: 10pt;">I</span></sub>) = <i><span style="font-size: 16pt;">Q</span></i>(<i>t</i><sub><span style="font-size: 10pt;">I</span></sub>).</p>
+              <p style="text-align: left;">Further, if one of the two lines is a finite segment (or a ray), say <i><span style="font-size: 16pt;">P</span></i><sub><span style="font-size: 12pt;">0</span></sub><i><span style="font-size: 16pt;">P</span></i><sub><span style="font-size: 12pt;">1</span></sub>, then the intersect point is in the segment only when <img id="Picture1047" height="26" width="69" src="./s-I.ge-0.le-1.gif" vspace="0" hspace="0" align="top" border="0" alt="s-I.ge-0.le-1" title="s-I.ge-0.le-1"> (or <img id="Picture1048" height="26" width="45" src="./s-I.ge-0.gif" vspace="0" hspace="0" align="top" border="0" alt="s-I.ge-0" title="s-I.ge-0"> for a ray). If both lines are segments, then both solution parameters, <i>s</i><sub><span style="font-size: 10pt;">I</span></sub> and <i>t</i><sub><span style="font-size: 10pt;">I</span></sub>, must be in the [0,1] interval for the segments to intersect. Although this sounds simple enough, the code for the intersection of two segments is a bit delicate since many special cases need to be checked (see our implementation <a href="#intersect2D_2Segments()">intersect2D_2Segments()</a>).</p>
+              <h2><span style="font-size: 14pt;"><a name="Plane-Intersections"></a><span style="font-size: 20pt;"><br>Plane Intersections</span></span></h2>
+              <p style="text-align: left;">Planes are represented as described in Algorithm 4, see <a href="./a04-_planes.html">Planes</a>.</p>
+              <h3><span style="font-size: 14pt;"><a name="Line-Plane-Intersection"></a><span style="font-size: 16pt;"><br>Line-Plane Intersection</span></span></h3>
+              <p>In 3D, a line <b>L</b> is either parallel to a plane <b><span style="font-family: 'Blackadder ITC', fantasy;">P</span></b>&nbsp; or intersects it in a single point. Let <b>L</b> be given by the parametric equation: <img id="Picture1051" height="26" width="237" src="./P-s--P0-s-P1-P0--P0-su.gif" vspace="0" hspace="0" align="top" border="0" alt="P(s)=P0+s(P1-P0)=P0+su" title="P(s)=P0+s(P1-P0)=P0+su">, and the plane <b><span style="font-family: 'Blackadder ITC', fantasy;">P</span></b>&nbsp; be given by a point <i><span style="font-size: 16pt;">V</span></i><sub><span style="font-size: 12pt;">0</span></sub> on it and a normal vector <img id="Picture1052" height="25" width="88" src="./n--a-b-c-.gif" vspace="0" hspace="0" align="top" border="0" alt="n=(a,b,c)" title="n=(a,b,c)">. We first check if <b>L</b> is parallel to <b><span style="font-family: 'Blackadder ITC', fantasy;">P</span></b>&nbsp; by testing if <img id="Picture1053" height="24" width="69" src="./n_dot_u-0.gif" vspace="0" hspace="0" align="top" border="0" alt="n_dot_u=0" title="n_dot_u=0">, which means that the line direction vector <b>u</b> is perpendicular to the plane normal <b>n</b>. If this is true, then <b>L</b> and <b><span style="font-family: 'Blackadder ITC', fantasy;">P</span></b> are parallel and either never intersect or else <b>L</b> lies totally in the plane <b><span style="font-family: 'Blackadder ITC', fantasy;">P</span></b> . Disjointness or coincidence can be determined by testing whether any one specific point of <b>L</b>, say <i><span style="font-size: 16pt;">P</span></i><sub><span style="font-size: 12pt;">0</span></sub>, is contained in <b><span style="font-family: 'Blackadder ITC', fantasy;">P</span></b> <b>,</b> that is whether it satisfies the implicit line equation: <img id="Picture1091" height="26" width="130" src="./n_dot_-P0-V0--0.gif" vspace="0" hspace="0" align="top" border="0" alt="n_dot_(P0-V0)=0" title="n_dot_(P0-V0)=0">.</p>
+              <p>If the line and plane are not parallel, then <b>L</b> and <b><span style="font-family: 'Blackadder ITC', fantasy;">P</span></b>&nbsp; intersect in a unique point <i><span style="font-size: 16pt;">P</span></i>(<i>s</i><sub><span style="font-size: 10pt;">I</span></sub>) which is computed using a method similar to the one for the intersection of two lines in 2D. Consider the diagram:</p>
+              <p style="text-align: center;"><img id="Picture1055" height="260" width="442" src="./Pic_line-plane.gif" vspace="0" hspace="0" align="top" border="0" alt="Pic_line-plane" title="Pic_line-plane"></p>
+              <p style="text-align: left;">At the intersect point, the vector <img id="Picture1057" height="26" width="144" src="./P-s--V0-w-su.gif" vspace="0" hspace="0" align="top" border="0" alt="P(s)-V0=w+su" title="P(s)-V0=w+su"> is perpendicular to <b>n,</b><sup> </sup>where <img id="Picture1059" height="26" width="88" src="./w-P0-V0.gif" vspace="0" hspace="0" align="top" border="0" alt="w=P0-V0" title="w=P0-V0">. This is equivalent to the dot product condition: <img id="Picture1062" height="25" width="124" src="./n_dot_-w-su--0.gif" vspace="0" hspace="0" align="top" border="0" alt="n_dot_(w+su)=0" title="n_dot_(w+su)=0">. Solving we get:</p>
+              <p style="text-align: center;"><img id="Picture317" height="56" width="391" src="./Eqn_line-plane.gif" vspace="0" hspace="0" align="bottom" border="0"></p>
+              <p style="text-align: left;">If the line <b>L</b> is a finite segment from <i><span style="font-size: 16pt;">P</span></i><sub><span style="font-size: 12pt;">0</span></sub> to <i><span style="font-size: 16pt;">P</span></i><sub><span style="font-size: 12pt;">1</span></sub>, then one just has to check that <img id="Picture1063" height="26" width="69" src="./s-I.ge-0.le-1.gif" vspace="0" hspace="0" align="top" border="0" alt="s-I.ge-0.le-1" title="s-I.ge-0.le-1"> to verify that there is an intersection between the segment and the plane. For a positive ray, there is an intersection with the plane when <img id="Picture1064" height="26" width="45" src="./s-I.ge-0.gif" vspace="0" hspace="0" align="top" border="0" alt="s-I.ge-0" title="s-I.ge-0">.</p>
+              <h3><span style="font-size: 14pt;"><a name="Intersection-of-2Planes"></a><span style="font-size: 16pt;"><br>Intersection of 2 Planes</span></span></h3>
+              <p>In 3D, two planes <b><span style="font-family: 'Blackadder ITC', fantasy;">P</span></b><sub><span style="font-size: 12pt;">1</span></sub> and <b><span style="font-family: 'Blackadder ITC', fantasy;">P</span></b><sub><span style="font-size: 12pt;">2</span></sub> are either parallel or they intersect in a single straight line <b>L</b>. Let <b><span style="font-family: 'Blackadder ITC', fantasy;">P </span></b><i><sub>i</sub></i> (<i>i </i>= 1,2) be given by a point <i><span style="font-size: 16pt;">V</span><sub>i</sub></i> and a normal vector <b>n</b><i><sub>i</sub></i>, and have an implicit equation: <b>n</b><sub><i>i</i> </sub><b>· </b><i><span style="font-size: 16pt;">P</span></i> + d<sub><i>i</i> </sub>= 0, where <i><span style="font-size: 16pt;">P</span></i> = (<i>x</i>, <i>y</i>, <i>z</i>). The planes <b><span style="font-family: 'Blackadder ITC', fantasy;">P</span></b><sub><span style="font-size: 12pt;">1</span></sub> and <b><span style="font-family: 'Blackadder ITC', fantasy;">P</span></b><sub><span style="font-size: 12pt;">2</span></sub> are parallel whenever their normal vectors <b>n</b><sub><span style="font-size: 12pt;">1</span></sub> and <b>n</b><sub><span style="font-size: 12pt;">2</span></sub> are parallel, and this is equivalent to the condition that: <b>n</b><sub><span style="font-size: 12pt;">1</span></sub> x <b>n</b><sub><span style="font-size: 12pt;">2</span> </sub>= 0. In software, one would test if <img id="Picture1066" height="26" width="96" src="./n1_x_n2.le.delta.gif" vspace="0" hspace="0" align="top" border="0" alt="n1_cross_n2.le.delta" title="n1_cross_n2.le.delta"> where division by <img id="Picture1067" height="21" width="44" src="./delta.gt.0.gif" vspace="0" hspace="0" align="top" border="0" alt="delta.gt.0" title="delta.gt.0"> would cause overflow, and uses this as the robust condition for <b>n</b><sub><span style="font-size: 12pt;">1</span></sub> and <b>n</b><sub><span style="font-size: 12pt;">2</span></sub> to be parallel in practice. When not parallel, <img id="Picture1068" height="25" width="82" src="./u-n1_x_n2.gif" vspace="0" hspace="0" align="top" border="0" alt="u=n1_cross_n2" title="u=n1_cross_n2"> is a direction vector for the intersection line <b>L</b> since <b>u</b> is perpendicular to both <b>n</b><sub><span style="font-size: 12pt;">1</span></sub> and <b>n</b><sub><span style="font-size: 12pt;">2</span></sub>, and thus is parallel to both planes as shown in the following diagram. If <b>|u|</b> is small, it is best to scale it so that <b>|u| </b>= 1, making <b>u</b> a unit direction vector.</p>
+              <p style="text-align: center;"><img id="Picture1070" height="259" width="308" src="./Pic_2-planes.gif" vspace="0" hspace="0" align="top" border="0" alt="Pic_2-planes" title="Pic_2-planes"></p>
+              <p>After computing <img id="Picture1071" height="25" width="53" src="./n1_x_n2.gif" vspace="0" hspace="0" align="top" border="0" alt="n1_cross_n2" title="n1_cross_n2"> (3 adds + 6 multiplies), to fully determine the intersection line, we still need to find a specific point on it. That is, we need to find a point <img id="Picture1072" height="26" width="122" src="./P0--x0-y0-z0-.gif" vspace="0" hspace="0" align="top" border="0" alt="P0=(x0,y0,z0)" title="P0=(x0,y0,z0)"> that lies in both planes. We can do this by finding a common solution of <span style="font-size: 16pt;"></span>the implicit equations for <b><span style="font-family: 'Blackadder ITC', fantasy;">P</span></b><sub><span style="font-size: 12pt;">1</span></sub><span style="font-family: 'Edwardian Script ITC', cursive;"> </span>and <b><span style="font-family: 'Blackadder ITC', fantasy;">P</span></b><sub><span style="font-size: 12pt;">2</span></sub>. But there are only two equations in the 3 unknowns since the point <i><span style="font-size: 16pt;">P</span></i><sub><span style="font-size: 12pt;">0</span></sub> can lie anywhere on the 1-dimensional line <b>L</b>. So we need another constraint to solve for a specific <i><span style="font-size: 16pt;">P</span></i><sub><span style="font-size: 12pt;">0</span></sub>. There are a number of ways this could be done:</p>
+              <p><b>(A) Direct Linear Equation.</b> One could set one coordinate to zero, say <i>z</i><sub><span style="font-size: 12pt;">0</span> </sub>= 0, and then solve for the other two. But this will only work when <b>L</b> intersects the plane <i>z</i><sub>0 </sub>= 0. This is will be true when the <i>z</i>-coordinate <i>u</i><i><sub>z</sub></i> of <img id="Picture1073" height="28" width="116" src="./u--ux-uy-uz-.gif" vspace="0" hspace="0" align="top" border="0" alt="u=(ux,uy,uz)" title="u=(ux,uy,uz)"> is nonzero. So, one must first select a nonzero coordinate of <b>u</b>, and then set the corresponding coordinate of <i><span style="font-size: 16pt;">P</span></i><sub><span style="font-size: 12pt;">0</span></sub> to 0. Further, one should choose the coordinate with the largest absolute value, as this will give the most robust computations. Suppose that <img id="Picture1075" height="25" width="49" src="./uz.ne.0.gif" vspace="0" hspace="0" align="top" border="0" alt="uz.ne.0" title="uz.ne.0">, then <img id="Picture1076" height="26" width="114" src="./P0--x0-y0-0-.gif" vspace="0" hspace="0" align="top" border="0" alt="P0=(x0,y0,0)" title="P0=(x0,y0,0)"> lies on <b>L</b>. Solving the two equations: <img id="Picture1077" height="26" width="144" src="./a1x0-b1y0-d1-0.gif" vspace="0" hspace="0" align="top" border="0" alt="a1x0+b1y0+d1=0" title="a1x0+b1y0+d1=0"> and <img id="Picture1078" height="26" width="152" src="./a2x0-b2y0-d2-0.gif" vspace="0" hspace="0" align="top" border="0" alt="a2x0+b2y0+d2=0" title="a2x0+b2y0+d2=0">, one gets:</p>
+              <p style="text-align: center;"><img id="Picture1092" height="56" width="306" src="./Eqn_2planes-A-P0.gif" vspace="0" hspace="0" align="top" border="0" alt="Eqn_2planes-A-P0" title="Eqn_2planes-A-P0"></p>
+              <p style="text-align: left;">and the parametric equation of <b>L</b> is:</p>
+              <p style="text-align: center;"><img id="Picture1083" height="117" width="301" src="./Eqn_2planes-A.gif" vspace="0" hspace="0" align="top" border="0" alt="Eqn_2planes-A" title="Eqn_2planes-A"></p>
+              <p style="text-align: left;">The denominator here is equal to the non-zero 3rd coordinate of <b>u</b>. So, ignoring the test for a large nonzero coordinate, and counting division as a multiplication, the total number of operations for this solution = 5 adds + 13 multiplies.</p>
+              <p><b>(B) Line Intersect Point.</b> If one knows a specific line in one plane (for example, two points in the plane), and this line intersects the other plane, then its point of intersection, <i><span style="font-size: 16pt;">I</span></i>, will lie in both planes. Thus, it is on the line of intersection for the two planes, and the parametric equation of <b>L</b> is: <i><span style="font-size: 16pt;">P</span></i>(<i>s</i>) = <i><span style="font-size: 16pt;">I</span></i> + <i>s </i>(<b>n</b><sub><span style="font-size: 12pt;">1</span></sub> x <b>n</b><sub><span style="font-size: 12pt;">2</span></sub>). To compute <img id="Picture1079" height="25" width="53" src="./n1_x_n2.gif" vspace="0" hspace="0" align="top" border="0" alt="n1_cross_n2" title="n1_cross_n2"> and the intersection point (given the line), the total number of operations = 11 adds + 19 multiplies.</p>
+              <p>One way of constructing a line in one plane that must intersect the other plane is to project one plane&#39;s normal vector onto the other plane. This gives a line that must always be orthogonal to the line of the planes&#39; intersection. So, the projection of <b>n</b><sub><span style="font-size: 12pt;">2</span></sub> on <b><span style="font-family: 'Blackadder ITC', fantasy;">P</span></b><sub><span style="font-size: 12pt;">1</span></sub> defines a line that intersects <b><span style="font-family: 'Blackadder ITC', fantasy;">P</span></b><sub><span style="font-size: 12pt;">2</span></sub> in the sought for point <i><span style="font-size: 16pt;">P</span></i><sub><span style="font-size: 12pt;">0</span></sub> on <b>L</b>. More specifically, project the two points <b>0 </b>= (0,0,0) and <b>n</b><sub>2 </sub>= (nx<sub>2</sub>, ny<sub>2</sub>, nz<sub>2</sub>) to <b><span style="font-family: 'Blackadder ITC', fantasy;">P</span></b><sub><span style="font-size: 12pt;">1</span></sub>(<b>0</b>) and <b><span style="font-family: 'Blackadder ITC', fantasy;">P</span></b><sub><span style="font-size: 12pt;">1</span></sub>(<b>n</b><sub>2</sub>) respectively. Then the projected line in <b><span style="font-family: 'Blackadder ITC', fantasy;">P</span></b><sub><span style="font-size: 12pt;">1</span></sub> is <b>L</b><sub><span style="font-size: 12pt;">1</span></sub>: <i><span style="font-size: 16pt;">Q</span></i>(t) = <b><span style="font-family: 'Blackadder ITC', fantasy;">P</span></b><sub><span style="font-size: 12pt;">1</span></sub>(<b>0</b>) + t (<b><span style="font-family: 'Blackadder ITC', fantasy;">P</span></b><sub><span style="font-size: 12pt;">1</span></sub>(<b>n</b><sub>2</sub>) &#8211; <b><span style="font-family: 'Blackadder ITC', fantasy;">P</span></b><sub><span style="font-size: 12pt;">1</span></sub>(<b>0</b>)), and intersection of it with <b><span style="font-family: 'Blackadder ITC', fantasy;">P</span></b><sub><span style="font-size: 12pt;">2</span></sub> can be computed. In the most efficient case, where both <b>n</b><sub><span style="font-size: 12pt;">1</span></sub> and <b>n</b><sub><span style="font-size: 12pt;">2</span></sub> are unit normal vectors and the constant<b> <span style="font-family: 'Blackadder ITC', fantasy;">P</span></b><sub><span style="font-size: 12pt;">1</span></sub>(<b>0</b>) is pre-stored, the total operations = 17 adds + 22 multiplies.</p>
+              <p><b>(C) 3 Plane Intersect Point.</b> Another method selects a third plane <b><span style="font-family: 'Blackadder ITC', fantasy;">P</span></b><sub><span style="font-size: 12pt;">3</span></sub> with an implicit equation <b>n</b><sub><span style="font-size: 12pt;">3</span> </sub><b>· </b><i><span style="font-size: 16pt;">P</span></i> = 0 where <b>n</b><sub><span style="font-size: 12pt;">3</span> </sub>=<b> n</b><sub><span style="font-size: 12pt;">1</span></sub> x <b>n</b><sub><span style="font-size: 12pt;">2</span></sub> and <i>d</i><sub><span style="font-size: 12pt;">3</span> </sub>= 0 (meaning it passes through the origin). This always works since: (1) <b>L</b> is perpendicular to <b><span style="font-family: 'Blackadder ITC', fantasy;">P</span></b><sub><span style="font-size: 12pt;">3</span></sub> and thus intersects it, and (2) the vectors <b>n</b><sub><span style="font-size: 12pt;">1</span></sub>,<b> n</b><sub><span style="font-size: 12pt;">2</span></sub>, and <b>n</b><sub><span style="font-size: 12pt;">3</span></sub> are linearly independent. Thus the planes <b><span style="font-family: 'Blackadder ITC', fantasy;">P</span></b><sub><span style="font-size: 12pt;">1</span></sub>, <b><span style="font-family: 'Blackadder ITC', fantasy;">P</span></b><sub><span style="font-size: 12pt;">2</span></sub> and <b><span style="font-family: 'Blackadder ITC', fantasy;">P</span></b><sub><span style="font-size: 12pt;">3</span></sub> intersect in a unique point <i><span style="font-size: 16pt;">P</span></i><sub><span style="font-size: 12pt;">0</span></sub> which must be on <b>L</b>. Using the formula for the intersection of 3 planes (see the next section), where <i>d</i><sub><span style="font-size: 12pt;">3</span> </sub>= 0 for <b><span style="font-family: 'Blackadder ITC', fantasy;">P</span></b><sub><span style="font-size: 12pt;">3</span></sub>, we get:</p>
+              <p style="text-align: center;"><img id="Picture1093" height="106" width="388" src="./Eqn_2planes-C-P0.gif" vspace="0" hspace="0" align="top" border="0" alt="Eqn_2planes-C-P0" title="Eqn_2planes-C-P0"></p>
+              <p style="text-align: left;">and the parametric equation of <b>L</b> is:</p>
+              <p style="text-align: center;"><img id="Picture520" height="57" width="377" src="./P-s--2planes-line1.gif" vspace="0" hspace="0" align="top" border="0" alt="Ps=2planes-line1" title="Ps=2planes-line1"></p>
+              <p style="text-align: left;">The number of operations for this solution = 11 adds + 23 multiplies.</p>
+              <p style="text-align: left;">The bottom line is that <b><i>the most efficient method is the direct solution <span style="font-style: normal;">(A)</span></i></b> that uses only 5 adds + 13 multiplies to compute the equation of the intersection line.</p>
+              <h3><span style="font-size: 14pt;"><a name="Intersection-of-3 Planes"></a><span style="font-size: 16pt;"><br>Intersection of 3 Planes</span></span></h3>
+              <p>In 3D, three planes <b><span style="font-family: 'Blackadder ITC', fantasy;">P</span></b><sub><span style="font-size: 12pt;">1</span></sub>, <b><span style="font-family: 'Blackadder ITC', fantasy;">P</span></b><sub><span style="font-size: 12pt;">2</span></sub> and <b><span style="font-family: 'Blackadder ITC', fantasy;">P</span></b><sub><span style="font-size: 12pt;">3</span></sub> can intersect (or not) in the following ways:</p>
+              <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                <tr>
+                  <td align="center">
+                    <table id="Table1" border="1" cellspacing="2" cellpadding="2" width="774" style="height: 496px;">
+                      <tr style="height: 23px;">
+                        <td width="258" id="Cell1">
+                          <p style="text-align: center; margin-bottom: 0px;"><span style="font-size: 14pt;"><b><u>Geometric Relation</u></b></span></p>
+                        </td>
+                        <td width="185" id="Cell2">
+                          <p style="text-align: center; margin-bottom: 0px;"><span style="font-size: 14pt;"><b><u>Intersection</u></b></span></p>
+                        </td>
+                        <td width="302" id="Cell3">
+                          <p style="text-align: left; margin-bottom: 0px;"><span style="font-size: 14pt;"><b><u>Algebraic Condition</u></b></span></p>
+                        </td>
+                      </tr>
+                      <tr style="height: 29px;">
+                        <td id="Cell4">
+                          <p style="text-align: left; margin-bottom: 0px;"><span style="font-size: 14pt;">All 3 planes are parallel</span></p>
+                        </td>
+                        <td id="Cell5">
+                          <p style="margin-bottom: 0px;">&nbsp;</p>
+                        </td>
+                        <td id="Cell6">
+                          <p style="text-align: left; margin-bottom: 0px;"><span style="font-size: 14pt;"><img id="Picture504" height="29" width="86" src="./nj_x_nk-0.gif" vspace="0" hspace="0" align="top" border="0" alt="nj-x-nk=0" title="nj-x-nk=0">&nbsp;for all<i> <img id="Picture507" height="25" width="44" src="./j.ne.k.gif" vspace="0" hspace="0" align="top" border="0" alt="j.ne.k" title="j.ne.k"></i></span></p>
+                        </td>
+                      </tr>
+                      <tr style="height: 26px;">
+                        <td id="Cell7">
+                          <p style="text-align: left; margin-bottom: 0px;"><span style="font-size: 14pt;"><img id="Picture6" height="5" width="25" src="./trans5x025.gif" vspace="0" hspace="0" align="bottom" border="0">They coincide</span></p>
+                        </td>
+                        <td id="Cell8">
+                          <p style="text-align: center; margin-bottom: 0px;"><span style="font-size: 14pt;">A plane</span></p>
+                        </td>
+                        <td id="Cell9">
+                          <p style="text-align: left; margin-bottom: 0px;"><span style="font-size: 14pt;"><sub><img id="Picture514" height="26" width="169" src="./n1.V1-n1.V2-n1.V3.gif" vspace="0" hspace="0" align="top" border="0" alt="n1V1=n1V2=n1V3" title="n1V1=n1V2=n1V3"></sub></span></p>
+                        </td>
+                      </tr>
+                      <tr style="height: 44px;">
+                        <td id="Cell10">
+                          <p style="text-align: left; margin-bottom: 0px;"><span style="font-size: 14pt;"><img id="Picture7" height="5" width="25" src="./trans5x025.gif" vspace="0" hspace="0" align="bottom" border="0">They are disjoint</span></p>
+                        </td>
+                        <td id="Cell12">
+                          <p style="text-align: center; margin-bottom: 0px;"><span style="font-size: 14pt;">None</span></p>
+                        </td>
+                        <td id="Cell13">
+                          <p style="text-align: left; margin-bottom: 0px;"><span style="font-size: 14pt;"><sub><img id="Picture515" height="26" width="229" src="./n1V1.ne.n1V2.ne.n1V3.ne.n1V1.gif" vspace="0" hspace="0" align="top" border="0" alt="n1V1.ne.n1V2.ne.n1V3.ne.n1V1" title="n1V1.ne.n1V2.ne.n1V3.ne.n1V1"></sub></span></p>
+                        </td>
+                      </tr>
+                      <tr style="height: 19px;">
+                        <td id="Cell14">
+                          <p style="margin-bottom: 0px;">&nbsp;</p>
+                        </td>
+                        <td id="Cell15">
+                          <p style="margin-bottom: 0px;">&nbsp;</p>
+                        </td>
+                        <td id="Cell18">
+                          <p style="margin-bottom: 0px;">&nbsp;</p>
+                        </td>
+                      </tr>
+                      <tr style="height: 92px;">
+                        <td id="Cell19">
+                          <p style="text-align: left; margin-bottom: 0px;"><span style="font-size: 14pt;">Only two planes are parallel, and<br>the 3rd plane cuts each in a line<br>[Note: the 2 parallel planes may coincide]</span></p>
+                        </td>
+                        <td id="Cell20">
+                          <p style="text-align: center; margin-bottom: 0px;"><span style="font-size: 14pt;">2 parallel lines<br><br>[planes coincide <br>=&gt; 1 line]</span></p>
+                        </td>
+                        <td id="Cell21">
+                          <p style="text-align: left; margin-bottom: 0px;"><span style="font-size: 14pt;">Only one <img id="Picture505" height="29" width="86" src="./nj_x_nk-0.gif" vspace="0" hspace="0" align="top" border="0" alt="nj-x-nk=0" title="nj-x-nk=0"> for <img id="Picture508" height="25" width="44" src="./j.ne.k.gif" vspace="0" hspace="0" align="top" border="0" alt="j.ne.k" title="j.ne.k"></span></p>
+                        </td>
+                      </tr>
+                      <tr style="height: 19px;">
+                        <td id="Cell22">
+                          <p style="margin-bottom: 0px;">&nbsp;</p>
+                        </td>
+                        <td id="Cell23">
+                          <p style="margin-bottom: 0px;">&nbsp;</p>
+                        </td>
+                        <td id="Cell24">
+                          <p style="margin-bottom: 0px;">&nbsp;</p>
+                        </td>
+                      </tr>
+                      <tr style="height: 46px;">
+                        <td id="Cell26">
+                          <p style="text-align: left; margin-bottom: 0px;"><span style="font-size: 14pt;">No two planes are parallel, so pairwise they intersect in 3 lines</span></p>
+                        </td>
+                        <td id="Cell27">
+                          <p style="margin-bottom: 0px;">&nbsp;</p>
+                        </td>
+                        <td id="Cell28">
+                          <p style="text-align: left; margin-bottom: 0px;"><span style="font-size: 14pt;"><img id="Picture506" height="29" width="86" src="./nj_x_nk.ne.0.gif" vspace="0" hspace="0" align="top" border="0" alt="nj-x-nk.ne.0" title="nj-x-nk.ne.0">&nbsp; for all<img id="Picture509" height="25" width="44" src="./j.ne.k.gif" vspace="0" hspace="0" align="top" border="0" alt="j.ne.k" title="j.ne.k"></span></p>
+                        </td>
+                      </tr>
+                      <tr style="height: 26px;">
+                        <td id="Cell29">
+                          <p style="text-align: left; margin-bottom: 0px;"><span style="font-size: 14pt;"><img id="Picture8" height="5" width="25" src="./trans5x025.gif" vspace="0" hspace="0" align="bottom" border="0">The&nbsp; intersect lines are parallel</span></p>
+                        </td>
+                        <td id="Cell30">
+                          <p style="margin-bottom: 0px;">&nbsp;</p>
+                        </td>
+                        <td id="Cell31">
+                          <p style="text-align: left; margin-bottom: 0px;"><img id="Picture510" height="26" width="124" src="./n1_dot_n2xn3-0.gif" vspace="0" hspace="0" align="top" border="0" alt="n1-dot-n2xn3=0" title="n1-dot-n2xn3=0"></p>
+                        </td>
+                      </tr>
+                      <tr style="height: 23px;">
+                        <td id="Cell34">
+                          <p style="text-align: left; margin-bottom: 0px;"><span style="font-size: 14pt;"><img id="Picture9" height="5" width="50" src="./trans5x050.gif" vspace="0" hspace="0" align="bottom" border="0">They&nbsp; all coincide</span></p>
+                        </td>
+                        <td id="Cell35">
+                          <p style="text-align: center; margin-bottom: 0px;"><span style="font-size: 14pt;">1 line</span></p>
+                        </td>
+                        <td id="Cell37">
+                          <p style="text-align: left; margin-bottom: 0px;"><span style="font-size: 14pt;">Test a point of one line with another line</span></p>
+                        </td>
+                      </tr>
+                      <tr style="height: 23px;">
+                        <td id="Cell38">
+                          <p style="text-align: left; margin-bottom: 0px;"><span style="font-size: 14pt;"><img id="Picture10" height="5" width="50" src="./trans5x050.gif" vspace="0" hspace="0" align="bottom" border="0">They are&nbsp; disjoint</span></p>
+                        </td>
+                        <td id="Cell39">
+                          <p style="text-align: center; margin-bottom: 0px;"><span style="font-size: 14pt;">3 parallel lines</span></p>
+                        </td>
+                        <td id="Cell40">
+                          <p style="text-align: left; margin-bottom: 0px;"><span style="font-size: 14pt;">Same test, but fails =&gt; do not coincide</span></p>
+                        </td>
+                      </tr>
+                      <tr style="height: 26px;">
+                        <td id="Cell42">
+                          <p style="text-align: left; margin-bottom: 0px;"><span style="font-size: 14pt;"><img id="Picture11" height="5" width="25" src="./trans5x025.gif" vspace="0" hspace="0" align="bottom" border="0">No&nbsp; intersect lines are parallel</span></p>
+                        </td>
+                        <td id="Cell43">
+                          <p style="text-align: center; margin-bottom: 0px;"><span style="font-size: 14pt;">A unique point</span></p>
+                        </td>
+                        <td id="Cell44">
+                          <p style="text-align: left; margin-bottom: 0px;"><img id="Picture511" height="26" width="125" src="./n1_dot_n2xn3.ne.0.gif" vspace="0" hspace="0" align="top" border="0" alt="n1-dot-n2xn3.ne.0" title="n1-dot-n2xn3.ne.0"></p>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+              <p style="text-align: center;">&nbsp;</p>
+              <p>As shown in the illustrations:</p>
+              <p style="text-align: center;"><img id="Picture428" height="220" width="400" src="./Pic_3-planes.gif" vspace="0" hspace="0" align="top" border="0" alt="Pic_3-planes" title="Pic_3-planes"></p>
+              <p><br>One should first test for the most frequent case of a unique intersect point, namely that <img id="Picture512" height="26" width="125" src="./n1_dot_n2xn3.ne.0.gif" vspace="0" hspace="0" align="top" border="0" alt="n1-dot-n2xn3.ne.0" title="n1-dot-n2xn3.ne.0">, since this excludes all the other cases. When the intersection is a unique point, it is given by the formula:</p>
+              <p style="text-align: center;"><img id="Picture1090" height="52" width="341" src="./Eqn_P0-3plane_pt.gif" vspace="0" hspace="0" align="top" border="0" alt="Eqn_P0=3plane_pt" title="Eqn_P0=3plane_pt"></p>
+              <p style="text-align: left;">which can verified by showing that this <i><span style="font-size: 16pt;">P</span></i><sub><span style="font-size: 12pt;">0</span></sub> satisfies the parametric equations for all planes <b><span style="font-family: 'Blackadder ITC', fantasy;">P</span></b><sub><span style="font-size: 12pt;">1</span></sub>, <b><span style="font-family: 'Blackadder ITC', fantasy;">P</span></b><sub><span style="font-size: 12pt;">2</span></sub> and <b><span style="font-family: 'Blackadder ITC', fantasy;">P</span></b><sub><span style="font-size: 12pt;">3</span></sub>.</p>
+              <p style="text-align: left;">However, there can be a problem with the robustness of this computation when the denominator <img id="Picture513" height="26" width="97" src="./n1_dot_n2xn3.gif" vspace="0" hspace="0" align="top" border="0" alt="n1-dot-n2xn3" title="n1-dot-n2xn3"> is very small. In that case, it would be best to get a robust line of intersection for two of the planes, and then compute the point where this line intersects the third plane.</p>
+              <h2><span style="font-size: 14pt;"><br><span style="font-size: 20pt;">Implementations</span></span></h2>
+              <p>Here are some sample &quot;C++&quot; implementations of these algorithms. </p>
+              <p style="font-family: 'Courier New', 'Lucida Console', Courier, Monaco, Monospace; font-size: 12pt;">// Copyright 2001 softSurfer, 2012 Dan Sunday<br>// This code may be freely used and modified for any purpose<br>// providing that this copyright notice is included with it.<br>// SoftSurfer makes no warranty for this code, and cannot be held<br>// liable for any real or imagined damage resulting from its use.<br>// Users of this code must verify correctness for their application.<br>&nbsp;</p>
+              <p style="font-family: 'Courier New', 'Lucida Console', Courier, Monaco, Monospace; font-size: 12pt;">// Assume that classes are already given for the objects:<br>//&nbsp;&nbsp;&nbsp; <b>Point</b> and <b>Vector</b> with<br>//&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; coordinates {float x, y, z;}<br>//&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; operators for:<br>//&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; == to test&nbsp; equality<br>//&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; != to test&nbsp; inequality<br>//&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Point&nbsp;&nbsp; = Point ± Vector<br>//&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Vector =&nbsp; Point - Point<br>//&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Vector =&nbsp; Scalar * Vector&nbsp;&nbsp;&nbsp; (scalar product)<br>//&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Vector =&nbsp; Vector * Vector&nbsp;&nbsp;&nbsp; (3D cross product)<br>//&nbsp;&nbsp;&nbsp; <b>Line</b> and <b>Ray</b> and <b>Segment</b> with defining&nbsp; points {Point P0, P1;}<br>//&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (a Line is infinite, Rays and&nbsp; Segments start at P0)<br>//&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (a Ray extends beyond P1, but a&nbsp; Segment ends at P1)<br>//&nbsp;&nbsp;&nbsp; <b>Plane</b> with a point and a normal {Point V0; Vector&nbsp; n;}<br>//===================================================================<br>&nbsp;</p>
+              <p style="font-family: 'Courier New', 'Lucida Console', Courier, Monaco, Monospace; font-size: 12pt;">#define SMALL_NUM&nbsp;&nbsp; 0.00000001 // anything that avoids division overflow<br>// dot product (3D) which allows vector operations in arguments<br>#define dot(u,v)&nbsp;&nbsp; ((u).x * (v).x + (u).y * (v).y + (u).z * (v).z)<br>#define perp(u,v)&nbsp; ((u).x * (v).y - (u).y * (v).x)&nbsp; // perp product&nbsp; (2D)<br>&nbsp;</p>
+              <p style="font-family: 'Courier New', 'Lucida Console', Courier, Monaco, Monospace; font-size: 12pt;"><a name="intersect2D_2Segments()"></a><br>// <b>intersect2D_2Segments()</b>: find the 2D intersection of 2 finite segments<br>//&nbsp;&nbsp;&nbsp; Input:&nbsp; two finite segments S1 and S2<br>//&nbsp;&nbsp;&nbsp; Output: *I0 = intersect point (when it exists)<br>//&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *I1 =&nbsp; endpoint of intersect segment [I0,I1] (when it exists)<br>//&nbsp;&nbsp;&nbsp; Return: 0=disjoint (no intersect)<br>//&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1=intersect&nbsp; in unique point I0<br>//&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 2=overlap&nbsp; in segment from I0 to I1<br>int<br>intersect2D_2Segments( Segment S1, Segment S2, Point* I0, Point* I1 )<br>{<br>&nbsp;&nbsp;&nbsp; Vector&nbsp;&nbsp;&nbsp; u = S1.P1 - S1.P0;<br>&nbsp;&nbsp;&nbsp; Vector&nbsp;&nbsp;&nbsp; v = S2.P1 - S2.P0;<br>&nbsp;&nbsp;&nbsp; Vector&nbsp;&nbsp;&nbsp; w = S1.P0 - S2.P0;<br>&nbsp;&nbsp;&nbsp; float&nbsp;&nbsp;&nbsp;&nbsp; D = perp(u,v);</p>
+              <p style="font-family: 'Courier New', 'Lucida Console', Courier, Monaco, Monospace; font-size: 12pt;">&nbsp;&nbsp;&nbsp; // test if&nbsp; they are parallel (includes either being a point)<br>&nbsp;&nbsp;&nbsp; if (fabs(D) &lt; SMALL_NUM) {&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // S1 and S2 are parallel<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (perp(u,w) != 0 || perp(v,w) != 0)&nbsp; {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return 0;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // they are NOT collinear<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // they are collinear or degenerate<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // check if they are degenerate&nbsp; points<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; float du = dot(u,u);<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; float dv = dot(v,v);<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (du==0 &amp;&amp; dv==0) {&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // both segments are points<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (S1.P0 !=&nbsp; S2.P0)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // they are distinct&nbsp; points<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return 0;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *I0 = S1.P0;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // they are the same point<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return 1;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (du==0) {&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // S1 is a single point<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if&nbsp; (inSegment(S1.P0, S2) == 0)&nbsp; // but is not in S2<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return 0;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *I0 = S1.P0;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return 1;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (dv==0) {&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // S2 a single point<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if&nbsp; (inSegment(S2.P0, S1) == 0)&nbsp; // but is not in S1<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return 0;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *I0 = S2.P0;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return 1;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // they are collinear segments - get&nbsp; overlap (or not)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; float t0, t1;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // endpoints of S1 in eqn for S2<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Vector w2 = S1.P1 - S2.P0;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (v.x != 0) {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; t0 = w.x / v.x;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; t1 = w2.x / v.x;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; else {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; t0 = w.y / v.y;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; t1 = w2.y / v.y;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (t0 &gt; t1) {&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // must have t0 smaller than t1<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; float t=t0; t0=t1; t1=t;&nbsp;&nbsp;&nbsp; // swap if not<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (t0 &gt; 1 || t1 &lt; 0) {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return 0;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // NO overlap<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; t0 = t0&lt;0? 0 : t0;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // clip to min 0<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; t1 = t1&gt;1? 1 : t1;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // clip to max 1<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (t0 == t1) {&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // intersect is a point<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *I0 = S2.P0 +&nbsp; t0 * v;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return 1;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }<br><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // they overlap in a valid subsegment<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *I0 = S2.P0 + t0 * v;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *I1 = S2.P0 + t1 * v;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return 2;<br>&nbsp;&nbsp;&nbsp; }<br><br>&nbsp;&nbsp;&nbsp; // the segments are skew and may intersect in a point<br>&nbsp;&nbsp;&nbsp; // get the intersect parameter for S1<br>&nbsp;&nbsp;&nbsp; float&nbsp;&nbsp;&nbsp;&nbsp; sI = perp(v,w) / D;<br>&nbsp;&nbsp;&nbsp; if (sI &lt; 0 || sI &gt; 1)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // no intersect with S1<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return 0;</p>
+              <p style="font-family: 'Courier New', 'Lucida Console', Courier, Monaco, Monospace; font-size: 12pt;">&nbsp;&nbsp;&nbsp; // get the intersect parameter for S2<br>&nbsp;&nbsp;&nbsp; float&nbsp;&nbsp;&nbsp;&nbsp; tI = perp(u,w) / D;<br>&nbsp;&nbsp;&nbsp; if (tI &lt; 0 || tI &gt; 1)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // no intersect with S2<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return 0;</p>
+              <p style="font-family: 'Courier New', 'Lucida Console', Courier, Monaco, Monospace; font-size: 12pt;">&nbsp;&nbsp;&nbsp; *I0 = S1.P0 + sI * u;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // compute S1 intersect point<br>&nbsp;&nbsp;&nbsp; return 1;<br>}<br>//===================================================================<br>&nbsp;</p>
+              <p style="font-family: 'Courier New', 'Lucida Console', Courier, Monaco, Monospace; font-size: 12pt;"><a name="inSegment()"></a><br>//<b> inSegment()</b>: determine if a point is inside a segment<br>//&nbsp;&nbsp;&nbsp; Input:&nbsp; a point P, and a collinear segment S<br>//&nbsp;&nbsp;&nbsp; Return: 1 = P is inside S<br>//&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0 = P is&nbsp; not inside S<br>int<br>inSegment( Point P, Segment S)<br>{<br>&nbsp;&nbsp;&nbsp; if (S.P0.x != S.P1.x) {&nbsp;&nbsp;&nbsp; // S is not&nbsp; vertical<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (S.P0.x &lt;= P.x &amp;&amp; P.x &lt;= S.P1.x)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return 1;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (S.P0.x &gt;= P.x &amp;&amp; P.x &gt;= S.P1.x)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return 1;<br>&nbsp;&nbsp;&nbsp; }<br>&nbsp;&nbsp;&nbsp; else {&nbsp;&nbsp;&nbsp; // S is vertical, so test y&nbsp; coordinate<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (S.P0.y &lt;= P.y &amp;&amp; P.y &lt;= S.P1.y)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return 1;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (S.P0.y &gt;= P.y &amp;&amp; P.y &gt;= S.P1.y)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return 1;<br>&nbsp;&nbsp;&nbsp; }<br>&nbsp;&nbsp;&nbsp; return 0;<br>}<br>//===================================================================<br>&nbsp;</p>
+              <p style="font-family: 'Courier New', 'Lucida Console', Courier, Monaco, Monospace; font-size: 12pt;"><a name="intersect3D_SegPlane()"></a><br>// <b>intersect3D_SegmentPlane()</b>: find the 3D intersection of a segment and a plane<br>//&nbsp;&nbsp;&nbsp; Input:&nbsp; S = a segment, and Pn = a plane = {Point V0;&nbsp; Vector n;}<br>//&nbsp;&nbsp;&nbsp; Output: *I0 = the intersect point (when it exists)<br>//&nbsp;&nbsp;&nbsp; Return: 0 = disjoint (no intersection)<br>//&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1 =&nbsp; intersection in the unique point *I0<br>//&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 2 = the&nbsp; segment lies in the plane<br>int<br>intersect3D_SegmentPlane( Segment S, Plane Pn, Point* I )<br>{<br>&nbsp;&nbsp;&nbsp; Vector&nbsp;&nbsp;&nbsp; u = S.P1 - S.P0;<br>&nbsp;&nbsp;&nbsp; Vector&nbsp;&nbsp;&nbsp; w = S.P0 - Pn.V0;<br><br>&nbsp;&nbsp;&nbsp; float&nbsp;&nbsp;&nbsp;&nbsp; D = dot(Pn.n, u);<br>&nbsp;&nbsp;&nbsp; float&nbsp;&nbsp;&nbsp;&nbsp; N = -dot(Pn.n, w);<br><br>&nbsp;&nbsp;&nbsp; if (fabs(D) &lt; SMALL_NUM) {&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // segment is parallel to plane<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (N == 0)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // segment lies in plane<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return 2;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; else<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return 0;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // no intersection<br>&nbsp;&nbsp;&nbsp; }<br>&nbsp;&nbsp;&nbsp; // they are not parallel<br>&nbsp;&nbsp;&nbsp; // compute intersect param<br>&nbsp;&nbsp;&nbsp; float sI = N / D;<br>&nbsp;&nbsp;&nbsp; if (sI &lt; 0 || sI &gt; 1)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return 0;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // no intersection<br><br>&nbsp;&nbsp;&nbsp; *I = S.P0 + sI * u;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // compute segment intersect point<br>&nbsp;&nbsp;&nbsp; return 1;<br>}<br>//===================================================================<br>&nbsp;</p>
+              <p style="font-family: 'Courier New', 'Lucida Console', Courier, Monaco, Monospace; font-size: 12pt;"><a name="intersect3D_2Planes()"></a><br>// <b>intersect3D_2Planes()</b>: find the 3D intersection of two planes<br>//&nbsp;&nbsp;&nbsp; Input:&nbsp; two planes Pn1 and Pn2<br>//&nbsp;&nbsp;&nbsp; Output: *L = the intersection line (when it exists)<br>//&nbsp;&nbsp;&nbsp; Return: 0 = disjoint (no intersection)<br>//&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1 = the two&nbsp; planes coincide<br>//&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 2 =&nbsp; intersection in the unique line *L<br>int<br>intersect3D_2Planes( Plane Pn1, Plane Pn2, Line* L )<br>{<br>&nbsp;&nbsp;&nbsp; Vector&nbsp;&nbsp; u = Pn1.n * Pn2.n;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // cross product<br>&nbsp;&nbsp;&nbsp; float&nbsp;&nbsp;&nbsp; ax = (u.x &gt;= 0 ? u.x : -u.x);<br>&nbsp;&nbsp;&nbsp; float&nbsp;&nbsp;&nbsp; ay = (u.y &gt;= 0 ? u.y : -u.y);<br>&nbsp;&nbsp;&nbsp; float&nbsp;&nbsp;&nbsp; az = (u.z &gt;= 0 ? u.z : -u.z);<br><br>&nbsp;&nbsp;&nbsp; // test if the two planes are parallel<br>&nbsp;&nbsp;&nbsp; if ((ax+ay+az) &lt; SMALL_NUM) {&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // Pn1 and Pn2 are near parallel<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // test if disjoint or coincide<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Vector&nbsp;&nbsp; v = Pn2.V0 -&nbsp; Pn1.V0;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (dot(Pn1.n, v) == 0)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // Pn2.V0 lies in Pn1<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return 1;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // Pn1 and Pn2 coincide<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; else <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return 0;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // Pn1 and Pn2 are disjoint<br>&nbsp;&nbsp;&nbsp; }<br><br>&nbsp;&nbsp;&nbsp; // Pn1 and Pn2 intersect in a line<br>&nbsp;&nbsp;&nbsp; // first determine max abs coordinate of cross product<br>&nbsp;&nbsp;&nbsp; int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; maxc;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // max coordinate<br>&nbsp;&nbsp;&nbsp; if (ax &gt; ay) {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (ax &gt; az)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; maxc =&nbsp; 1;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; else maxc = 3;<br>&nbsp;&nbsp;&nbsp; }<br>&nbsp;&nbsp;&nbsp; else {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (ay &gt; az)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; maxc =&nbsp; 2;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; else maxc = 3;<br>&nbsp;&nbsp;&nbsp; }<br><br>&nbsp;&nbsp;&nbsp; // next, to get a point on the intersect line<br>&nbsp;&nbsp;&nbsp; // zero the max coord, and solve for the other two<br>&nbsp;&nbsp;&nbsp; Point&nbsp;&nbsp;&nbsp; iP;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // intersect point<br>&nbsp;&nbsp;&nbsp; float&nbsp;&nbsp;&nbsp; d1, d2;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // the constants in the 2 plane equations<br>&nbsp;&nbsp;&nbsp; d1 = -dot(Pn1.n, Pn1.V0);&nbsp; // note: could be pre-stored&nbsp; with plane<br>&nbsp;&nbsp;&nbsp; d2 = -dot(Pn2.n, Pn2.V0);&nbsp; // ditto<br><br>&nbsp;&nbsp;&nbsp; switch (maxc) {&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // select max coordinate<br>&nbsp;&nbsp;&nbsp; case 1:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // intersect with x=0<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; iP.x = 0;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; iP.y = (d2*Pn1.n.z - d1*Pn2.n.z) /&nbsp; u.x;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; iP.z = (d1*Pn2.n.y - d2*Pn1.n.y) /&nbsp; u.x;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; break;<br>&nbsp;&nbsp;&nbsp; case 2:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // intersect with y=0<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; iP.x = (d1*Pn2.n.z - d2*Pn1.n.z) /&nbsp; u.y;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; iP.y = 0;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; iP.z = (d2*Pn1.n.x - d1*Pn2.n.x) /&nbsp; u.y;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; break;<br>&nbsp;&nbsp;&nbsp; case 3:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // intersect with z=0<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; iP.x = (d2*Pn1.n.y - d1*Pn2.n.y) /&nbsp; u.z;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; iP.y = (d1*Pn2.n.x - d2*Pn1.n.x) /&nbsp; u.z;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; iP.z = 0;<br>&nbsp;&nbsp;&nbsp; }<br>&nbsp;&nbsp;&nbsp; L-&gt;P0 = iP;<br>&nbsp;&nbsp;&nbsp; L-&gt;P1 = iP + u;<br>&nbsp;&nbsp;&nbsp; return 2;<br>}<br>//===================================================================<br>&nbsp;</p>
+              <h2><span style="font-size: 20pt;"><br>References</span></h2>
+              <p style="list-style-type: none; text-align: left;">James Foley, Andries van Dam, Steven Feiner &amp; John Hughes, &quot;Clipping Lines&quot; in <a id="Text53Link4" href="http://www.amazon.com/gp/product/0321399528/ref=as_li_ss_tl?ie=UTF8&amp;camp=1789&amp;creative=390957&amp;creativeASIN=0321399528&amp;linkCode=as2&amp;tag=geometry_algorithms-20">Computer Graphics (3rd Edition)</a> (2013)</p>
+              <p>Joseph O&#39;Rourke, &quot;Search and&nbsp; Intersection&quot; in <a id="Text53Link5" href="http://www.amazon.com/gp/product/0521649765/ref=as_li_ss_tl?ie=UTF8&amp;camp=1789&amp;creative=390957&amp;creativeASIN=0521649765&amp;linkCode=as2&amp;tag=geometry_algorithms-20">Computational Geometry in C (2nd Edition)</a> (1998)</p>
+              <p style="margin-bottom: 0px;">&nbsp;</p>
+            </td>
+          </tr>
+        </table>
+        <table border="0" cellspacing="0" cellpadding="0" width="806">
+          <tr valign="top" align="left">
+            <td width="26" height="7"><img src="./clearpixel.gif" width="26" height="1" border="0" alt=""></td>
+            <td width="20"><img src="./clearpixel.gif" width="20" height="1" border="0" alt=""></td>
+            <td width="181"><img src="./clearpixel.gif" width="181" height="1" border="0" alt=""></td>
+            <td width="385"><img src="./clearpixel.gif" width="385" height="1" border="0" alt=""></td>
+            <td width="178"><img src="./clearpixel.gif" width="178" height="1" border="0" alt=""></td>
+            <td width="16"><img src="./clearpixel.gif" width="16" height="1" border="0" alt=""></td>
+          </tr>
+          <tr valign="top" align="left">
+            <td height="24"></td>
+            <td colspan="5" width="780">
+              <table id="NavigationBar3" border="0" cellspacing="0" cellpadding="0" width="780" style="text-align: center;">
+                <tr valign="top" align="left">
+                  <td width="130"><a href="./index.html" class="nof-navButtonAnchor" onmouseover="F_loadRollover('NavigationButton7','',0);F_roll('NavigationButton7',1)" onmouseout="F_roll('NavigationButton7',0)"><img id="NavigationButton7" name="NavigationButton7" height="24" width="130" src="./Home_Np1.gif" onmouseover="F_loadRollover(this,'Home_NRp2.gif',0)" border="0" alt="Home" title="Home"></a></td>
+                  <td width="130"><a href="./math.html" class="nof-navButtonAnchor" onmouseover="F_loadRollover('NavigationButton8','',0);F_roll('NavigationButton8',1)" onmouseout="F_roll('NavigationButton8',0)"><img id="NavigationButton8" name="NavigationButton8" height="24" width="130" src="./Math_Np1.gif" onmouseover="F_loadRollover(this,'Math_NRp2.gif',0)" border="0" alt="Math" title="Math"></a></td>
+                  <td width="130"><a href="./algorithms.html" class="nof-navButtonAnchor" onmouseover="F_loadRollover('NavigationButton9','',0);F_roll('NavigationButton9',1)" onmouseout="F_roll('NavigationButton9',0)"><img id="NavigationButton9" name="NavigationButton9" height="24" width="130" src="./Algorithms_Np1.gif" onmouseover="F_loadRollover(this,'Algorithms_NRp2.gif',0)" border="0" alt="Algorithms" title="Algorithms"></a></td>
+                  <td width="130"><a href="./code.html" class="nof-navButtonAnchor" onmouseover="F_loadRollover('NavigationButton10','',0);F_roll('NavigationButton10',1)" onmouseout="F_roll('NavigationButton10',0)"><img id="NavigationButton10" name="NavigationButton10" height="24" width="130" src="./Code_Np1.gif" onmouseover="F_loadRollover(this,'Code_NRp2.gif',0)" border="0" alt="Code" title="Code"></a></td>
+                  <td width="130"><a href="./book_store.html" class="nof-navButtonAnchor" onmouseover="F_loadRollover('NavigationButton11','',0);F_roll('NavigationButton11',1)" onmouseout="F_roll('NavigationButton11',0)"><img id="NavigationButton11" name="NavigationButton11" height="24" width="130" src="./Book-Store_Np1.gif" onmouseover="F_loadRollover(this,'Book-Store_NRp2.gif',0)" border="0" alt="Book Store" title="Book Store"></a></td>
+                  <td width="130" height="24"><a href="./websites.html" class="nof-navButtonAnchor" onmouseover="F_loadRollover('NavigationButton12','',0);F_roll('NavigationButton12',1)" onmouseout="F_roll('NavigationButton12',0)"><img id="NavigationButton12" name="NavigationButton12" height="24" width="130" src="./WebSites_Np1.gif" onmouseover="F_loadRollover(this,'WebSites_NRp2.gif',0)" border="0" alt="WebSites" title="WebSites"></a></td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr valign="top" align="left">
+            <td colspan="6" height="37"></td>
+          </tr>
+          <tr valign="top" align="left">
+            <td colspan="2" height="3"></td>
+            <td colspan="3" align="left" valign="top" width="744"><img id="SiteStyleLine3" height="3" width="744" src="./line.gif" border="0"></td>
+            <td></td>
+          </tr>
+          <tr valign="top" align="left">
+            <td colspan="6" height="7"></td>
+          </tr>
+          <tr valign="top" align="left">
+            <td colspan="3"></td>
+            <td width="385" id="Text297" class="TextObject">
+              <p style="text-align: center; margin-bottom: 0px;"><span style="font-size: 10pt;">&#169; Copyright 2012 Dan Sunday, 2001 softSurfer</span></p>
+            </td>
+            <td colspan="2"></td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+  <script type="text/javascript">
+  var C_MENU_BORDER = 0;
+  var C_MENU_SPACING = 1;
+  var C_MENU_BGCOLOR = "";
+  var C_MENU_AUTO_CLOSE = true;
+  new NOF_Menu(
+  new NOF_Main_Menu(new NOF_Menu_Item('NavigationBar1_1', 'vertical', 'slideBottom', 0, 24, 
+ new NOF_Menu_Button('./what_are_they-.html','./What-are-They-_Np1.gif','./What-are-They-_NRp2.gif'),new NOF_Menu_Button('./what_applications-.html','./What-Applications-_Np1.gif','./What-Applications-_NRp2.gif'),new NOF_Menu_Button('./what_problems_solved-.html','./What-Problems-Solved-_Np1.gif','./What-Problems-Solved-_NRp2.gif'),new NOF_Menu_Button('./what_is_good-.html','./What-is-Good-_Np1.gif','./What-is-Good-_NRp2.gif'),new NOF_Menu_Button('./what_is_significant-.html','./What-are-Examples-_Np1.gif','./What-are-Examples-_NRp2.gif')))
+  , new NOF_Main_Menu(new NOF_Menu_Item('NavigationBar1_2', 'vertical', 'slideBottom', 0, 24, 
+ new NOF_Menu_Button('./math.html','./Basic-Linear-Algeba_Np1.gif','./Basic-Linear-Algeba_NRp2.gif'),new NOF_Menu_Button('./math.html#Coordinate-Systems','./Coordinate-Systems_Np1.gif','./Coordinate-Systems_NRp2.gif'),new NOF_Menu_Button('./points_and_vectors.html','./Points-and-Vectors_Np1.gif','./Points-and-Vectors_NRp2.gif'),new NOF_Menu_Button('./vector_products.html','./Vector-Products_Np1.gif','./Vector-Products_NRp2.gif'),new NOF_Menu_Button('./summary_sheet.html','./Summary-Sheet_Np1.gif','./Summary-Sheet_NRp2.gif')))
+  , new NOF_Main_Menu(new NOF_Menu_Item('NavigationBar1_3', 'vertical', 'slideBottom', 0, 24, 
+ new NOF_Menu_Button('./algorithms.html','./Table-of-Contents_Np1.gif','./Table-of-Contents_NRp2.gif'),new NOF_Menu_Button('./a01-_area.html','./A01--Area_Np1.gif','./A01--Area_NRp2.gif'),new NOF_Menu_Button('./a02-_lines.html','./A02--Lines_Np1.gif','./A02--Lines_NRp2.gif'),new NOF_Menu_Button('./a03-_inclusion.html','./A03--Inclusion_Np1.gif','./A03--Inclusion_NRp2.gif'),new NOF_Menu_Button('./a04-_planes.html','./A04--Planes_Np1.gif','./A04--Planes_NRp2.gif'),new NOF_Menu_Button('./a05-_intersect-1.html','./A05--Intersect-1_Np1.gif','./A05--Intersect-1_NRp2.gif'),new NOF_Menu_Button('./a06-_intersect-2.html','./A06--Intersect-2_Np1.gif','./A06--Intersect-2_NRp2.gif'),new NOF_Menu_Button('./a07-_distance.html','./A07--Distance_Np1.gif','./A07--Distance_NRp2.gif'),new NOF_Menu_Button('./a08-_containers.html','./A08--Containers_Np1.gif','./A08--Containers_NRp2.gif'),new NOF_Menu_Button('./a09-_intersect-3.html','./A09--Intersect-3_Np1.gif','./A09--Intersect-3_NRp2.gif',
+ new NOF_Menu_Item('NavigationBar1_6', 'vertical', 'right', 130, 0, new NOF_Menu_Button('./a09-_avl_code.html','./A09--AVL-Code_Np1.gif','./A09--AVL-Code_NRp2.gif'))
+ ),new NOF_Menu_Button('./a10-_hull-1.html','./A10--Hull-1_Np1.gif','./A10--Hull-1_NRp2.gif'),new NOF_Menu_Button('./a11-_hull-2.html','./A11--Hull-2_Np1.gif','./A11--Hull-2_NRp2.gif'),new NOF_Menu_Button('./a12-_hull-3.html','./A12--Hull-3_Np1.gif','./A12--Hull-3_NRp2.gif'),new NOF_Menu_Button('./a13-_intersect-4.html','./A13--Intersect-4_Np1.gif','./A13--Intersect-4_NRp2.gif'),new NOF_Menu_Button('./a14-_extreme_pts.html','./A14--Extreme-Pts_Np1.gif','./A14--Extreme-Pts_NRp2.gif'),new NOF_Menu_Button('./a15-_tangents.html','./A15--Tangents_Np1.gif','./A15--Tangents_NRp2.gif'),new NOF_Menu_Button('./a16-_decimate-1.html','./A16--Decimate-1_Np1.gif','./A16--Decimate-1_NRp2.gif')))
+  , new NOF_Main_Menu(new NOF_Menu_Item('NavigationBar1_4', 'vertical', 'slideBottom', 0, 24, 
+ new NOF_Menu_Button('./code.html#Core-Classes','./Core-Classes_Np1.gif','./Core-Classes_NRp2.gif'),new NOF_Menu_Button('./code.html#Primitive-Functions','./Primitive-Functions_Np1.gif','./Primitive-Functions_NRp2.gif'),new NOF_Menu_Button('./code.html#Application-Routines','./Application-Routines_Np1.gif','./Application-Routines_NRp2.gif')))
+  , new NOF_Main_Menu(new NOF_Menu_Item('NavigationBar1_5', 'vertical', 'slideBottom', 0, 24, 
+ new NOF_Menu_Button('./journals.html','./Journals_Np1.gif','./Journals_NRp2.gif')))
+  );
+  </script>
+  <!-- Analytics Code Start -->
+<script type="text/javascript">
+var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
+</script>
+<script type="text/javascript">
+var pageTracker = _gat._getTracker("UA-36434615-1");
+pageTracker._initData();
+pageTracker._trackPageview();
+</script>
+<!-- Analytics Code End -->
+</body>
+</html>
+ 
